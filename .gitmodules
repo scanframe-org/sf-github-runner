@@ -1,0 +1,4 @@
+[submodule "actions-runner"]
+	path = actions-runner
+	url = https://github.com/scanframe-org/actions-runner.git
+	branch = externals-via-env
