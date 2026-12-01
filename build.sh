@@ -26,7 +26,7 @@ platform="amd64"
 local_image="${platform}/${img_name}:${img_tag}"
 docker_file="${script_dir}/runner/Dockerfile"
 docker_context="${script_dir}/actions-runner"
-credentials_file="${script_dir}/.credentials"
+credentials_file=".credentials"
 runner_hook="${script_dir}/runner/job-started.sh"
 mount_dir="/tmp/runner-externals"
 zip_dir="/tmp"
@@ -99,9 +99,9 @@ fi
 cmd="$1"
 shift
 
-if [[ ! -r "${credentials_file}" ]]; then
+if [[ ! -r "${script_dir}/${credentials_file}" ]]; then
 	echo "Credentials file is required and created: ${credentials_file}" >&2
-	cat <<EOD > "${credentials_file}"
+	cat <<EOD > "${script_dir}/${credentials_file}"
 # Include for scripts needing credentials for scripts automating access.
 NEXUS_SERVER_URL="https://nexus.example.com"
 NEXUS_REPOSITORY="nexus.example.com"
@@ -119,7 +119,7 @@ EOD
 	exit 1
 fi
 # shellcheck source=/dev/null
-source "${credentials_file}"
+source "${script_dir}/${credentials_file}"
 
 container_name="${GITHUB_RUNNER_NAME}${runner_suffix}"
 runner_workdir="/tmp/runner${runner_suffix}"

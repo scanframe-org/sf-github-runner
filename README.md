@@ -174,9 +174,7 @@ The runner container also gets:
 ### Quick start
 
 ```bash
-./build.sh runner
-./build.sh image
-./build.sh push
+./build.sh build-image
 ./build.sh do-start
 ```
 
@@ -192,18 +190,3 @@ It must exist at the same absolute path in two places:
 
 Example: `/var/lib/actions-runner/externals` must exist at that exact path in both.
 The job container still gets it at `/__e`.
-
-## Current status
-
-The source code and unit tests support the custom mount source.
-End-to-end behavior is not confirmed yet.
-
-An earlier job tried to run Node from `/actions-runner/externals/node24/bin/node`.
-That file did not exist.
-The `StepHost` change aims to fix this.
-
-Treat the issue as open until a container job confirms:
-
-- The daemon uses the configured source.
-- The runtime exists under `/__e`, for example `/__e/node24/bin/node`.
-- The action succeeds.
